@@ -1,0 +1,19 @@
+services:
+  # Desarrollo con recarga en caliente: http://localhost:4200
+  dev:
+    build:
+      context: ./main
+      target: dev
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./main/src:/app/src
+
+  # Build de producción servido por nginx: http://localhost:8080
+  prod:
+    build:
+      context: ./main
+      target: prod
+    ports:
+      - "8080:80"
+    profiles: ["prod"]
