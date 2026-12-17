@@ -1,18 +1,14 @@
+<div class="flex items-center justify-between mb-6">
+  <h4 class="text-xl font-semibold">Productos</h4>
+  <span class="text-sm opacity-70">{{ products().length }} productos</span>
+</div>
+
 <div class="grid grid-cols-12 gap-6">
-  <div class="col-span-12 xl:col-span-8">
-    <app-revenue-updates></app-revenue-updates>
+  @for (product of products(); track product.id) {
+  <div class="col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3">
+    <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
   </div>
-  <div class="col-span-12 xl:col-span-4">
-    <app-yearly-breakup></app-yearly-breakup>
-    <app-monthly-earnings></app-monthly-earnings>
-  </div>
-  <div class="col-span-12 xl:col-span-4">
-    <app-recent-transactions></app-recent-transactions>
-  </div>
-  <div class="col-span-12 xl:col-span-8">
-    <app-top-projects></app-top-projects>
-  </div>
-  <div class="col-span-12">
-    <app-blog-card></app-blog-card>
-  </div>
+  } @empty {
+  <p class="col-span-12 text-center opacity-70">No hay productos para mostrar.</p>
+  }
 </div>

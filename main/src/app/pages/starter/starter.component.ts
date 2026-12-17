@@ -1,24 +1,21 @@
-import { Component, ViewEncapsulation } from '@angular/core';
-import { MaterialModule } from '../../material.module';
-import { AppRevenueUpdatesComponent } from 'src/app/components/revenue-updates/revenue-updates.component';
-import { AppYearlyBreakupComponent } from 'src/app/components/yearly-breakup/yearly-breakup.component';
-import { AppMonthlyEarningsComponent } from 'src/app/components/monthly-earnings/monthly-earnings.component';
-import { AppRecentTransactionsComponent } from 'src/app/components/recent-transactions/recent-transactions.component';
-import { AppTopProjectsComponent } from 'src/app/components/top-projects/top-projects.component';
-import { AppBlogCardsComponent } from 'src/app/components/blog-card/blog-card.component';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { AppProductCardComponent } from 'src/app/components/product-card/product-card.component';
+import { Product } from 'src/app/models/product.model';
+import { ProductService } from 'src/app/services/product.service';
 
 @Component({
   selector: 'app-starter',
-  imports: [
-    MaterialModule,
-    AppRevenueUpdatesComponent,
-    AppYearlyBreakupComponent,
-    AppMonthlyEarningsComponent,
-    AppRecentTransactionsComponent,
-    AppTopProjectsComponent,
-    AppBlogCardsComponent
-  ],
+  imports: [AppProductCardComponent],
   templateUrl: './starter.component.html',
-  encapsulation: ViewEncapsulation.None,
 })
-export class StarterComponent { }
+export class StarterComponent {
+  private readonly productService = inject(ProductService);
+
+  readonly products = toSignal(this.productService.getProducts(), { initialValue: [] as Product[] });
+
+  onAddToCart(product: Product): void {
+    // TODO: conectar con el carrito cuando exista.
+    console.log('Agregar al carrito:', product);
+  }
+}

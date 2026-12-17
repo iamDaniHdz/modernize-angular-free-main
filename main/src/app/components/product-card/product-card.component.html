@@ -1,0 +1,41 @@
+<mat-card class="cardWithShadow productcard overflow-hidden group h-full">
+  <div class="relative overflow-hidden">
+    <img [src]="product().imageUrl" [alt]="product().name"
+      class="w-full aspect-square object-cover group-hover:scale-[1.03] duration-300" mat-card-image />
+    @if (hasDiscount()) {
+    <span class="absolute top-3 left-3 rounded-full bg-error text-white text-xs font-semibold px-2.5 py-1">
+      -{{ discountPercent() }}%
+    </span>
+    }
+  </div>
+
+  <mat-card-content class="relative -mt-10">
+    <button mat-mini-fab class="size-7.5! flex bg-primary text-white!"
+      [matTooltip]="inStock() ? 'Agregar al carrito' : 'Sin existencias'"
+      [disabled]="!inStock()" [class.opacity-40]="!inStock()" (click)="addToCart.emit(product())">
+      <i-tabler name="basket" class="size-4! flex!"></i-tabler>
+    </button>
+
+    <span class="block text-xs uppercase tracking-wide opacity-70 mt-4">{{ product().category }}</span>
+    <mat-card-title class="mat-headline-2 text-base mb-1! mt-1!">{{ product().name }}</mat-card-title>
+
+    <div class="flex items-center gap-0.5 text-warning" [attr.aria-label]="'Calificación ' + product().rating + ' de 5'">
+      @for (star of stars(); track $index) {
+      <i-tabler [name]="star === 'full' ? 'star-filled' : star === 'half' ? 'star-half-filled' : 'star'"
+        class="size-4!"></i-tabler>
+      }
+      <span class="text-xs ms-1 opacity-70">{{ product().rating }}</span>
+    </div>
+
+    <div class="flex items-baseline gap-2 mt-2">
+      <h6 class="text-lg font-semibold">{{ product().price | currency: 'MXN' : 'symbol-narrow' }}</h6>
+      @if (hasDiscount()) {
+      <span class="text-sm line-through opacity-70">{{ product().oldPrice | currency: 'MXN' : 'symbol-narrow' }}</span>
+      }
+    </div>
+
+    <span class="block text-xs mt-1" [class.text-error]="!inStock()">
+      {{ inStock() ? product().stock + ' disponibles' : 'Agotado' }}
+    </span>
+  </mat-card-content>
+</mat-card>
